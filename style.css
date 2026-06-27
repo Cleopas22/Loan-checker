@@ -1,0 +1,373 @@
+/* Import a clean font from Google */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* Apply box-sizing and font to every element on the page */
+* {
+  margin: 0;
+  /* Removes default spacing outside elements */
+  padding: 0;
+  /* Removes default spacing inside elements */
+  box-sizing: border-box;
+  /* Makes width/height include padding and border */
+  font-family: 'Inter', sans-serif;
+  /* Sets the font for the whole page */
+}
+
+/* Styles the page background and centers the card */
+body {
+  background-color: #f0f4ff;
+  /* Light blue-grey background */
+  display: flex;
+  /* Enables flexbox layout */
+  justify-content: center;
+  /* Centers the card horizontally */
+  align-items: center;
+  /* Centers the card vertically */
+  min-height: 100vh;
+  /* Makes the body take up the full screen height */
+}
+
+/* The white box in the middle of the screen */
+.card {
+  background: white;
+  /* White background for the card */
+  padding: 40px;
+  /* Space inside the card */
+  border-radius: 16px;
+  /* Rounds the corners */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  /* Adds a subtle shadow around the card */
+  width: 100%;
+  /* Takes full width on small screens */
+  max-width: 420px;
+  /* But never wider than 420px */
+}
+
+/* Main heading at the top */
+h1 {
+  font-size: 24px;
+  /* Large text */
+  font-weight: 700;
+  /* Bold */
+  color: #1a1a2e;
+  /* Dark navy color */
+}
+
+/* Small description text under the heading */
+.subtitle {
+  color: #666;
+  /* Grey color */
+  margin-top: 6px;
+  /* Small space above */
+  margin-bottom: 28px;
+  /* Bigger space below, before the form */
+  font-size: 14px;
+  /* Slightly smaller text */
+}
+
+/* Stacks all form fields on top of each other */
+.form {
+  display: flex;
+  /* Enables flexbox */
+  flex-direction: column;
+  /* Stacks children vertically */
+  gap: 16px;
+  /* Space between each field */
+}
+
+/* Each label wraps around an input and stacks them */
+label {
+  display: flex;
+  /* Enables flexbox */
+  flex-direction: column;
+  /* Puts label text above the input */
+  gap: 6px;
+  /* Small space between label text and input */
+  font-size: 14px;
+  /* Label text size */
+  font-weight: 600;
+  /* Semi-bold label text */
+  color: #333;
+  /* Dark grey color */
+}
+
+/* The input boxes where user types */
+input {
+  padding: 12px;
+  /* Space inside the input box */
+  border: 1px solid #ddd;
+  /* Light grey border */
+  border-radius: 8px;
+  /* Rounded corners */
+  font-size: 15px;
+  /* Text size inside input */
+  outline: none;
+  /* Removes default blue outline on click */
+}
+
+/* Input box when the user clicks on it */
+input:focus {
+  border-color: #4f6ef7;
+  /* Changes border to blue when active */
+}
+
+/* The check eligibility button */
+button {
+  margin-top: 8px;
+  /* Small space above the button */
+  padding: 14px;
+  /* Space inside the button */
+  background-color: #4f6ef7;
+  /* Blue background */
+  color: white;
+  /* White text */
+  border: none;
+  /* Removes default border */
+  border-radius: 8px;
+  /* Rounded corners */
+  font-size: 16px;
+  /* Text size */
+  font-weight: 600;
+  /* Bold text */
+  cursor: pointer;
+  /* Shows a hand cursor on hover */
+}
+
+/* Button when the user hovers over it */
+button:hover {
+  background-color: #3a56d4;
+  /* Slightly darker blue on hover */
+}
+
+/* The result box that shows approved or denied */
+.result {
+  margin-top: 24px;
+  /* Space above the result box */
+  padding: 16px;
+  /* Space inside the result box */
+  border-radius: 8px;
+  /* Rounded corners */
+  font-weight: 600;
+  /* Bold text */
+  text-align: center;
+  /* Centers the text */
+  font-size: 16px;
+  /* Text size */
+}
+
+/* Hides the result box until there is a result to show */
+.hidden {
+  display: none;
+  /* Makes the element invisible and takes up no space */
+}
+
+/* Green styling for when the loan is approved */
+.approved {
+  background-color: #e6f9f0;
+  /* Light green background */
+  color: #1a7a4a;
+  /* Dark green text */
+}
+
+/* Red styling for when the loan is denied */
+.denied {
+  background-color: #fde8e8;
+  /* Light red background */
+  color: #c0392b;
+  /* Dark red text */
+}
+/* Style the loan term dropdown to match the input boxes */
+select {
+  padding: 12px;
+  /* Same padding as the input boxes */
+  border: 1px solid #ddd;
+  /* Same light grey border */
+  border-radius: 8px;
+  /* Same rounded corners */
+  font-size: 15px;
+  /* Same text size */
+  outline: none;
+  /* Removes default outline */
+  background-color: white;
+  /* White background */
+  cursor: pointer;
+  /* Shows a hand cursor on hover */
+}
+
+/* Dropdown when the user clicks on it */
+select:focus {
+  border-color: #4f6ef7;
+  /* Same blue border as the inputs when active */
+}
+/* Container that holds the three tab buttons */
+.tabs {
+  display: flex;
+  /* Places tabs side by side */
+  gap: 8px;
+  /* Small space between each tab */
+  margin-bottom: 24px;
+  /* Space below the tabs before the form */
+}
+
+/* Each individual tab button */
+.tab {
+  flex: 1;
+  /* Makes all tabs equal width */
+  padding: 10px;
+  /* Space inside each tab */
+  border: 2px solid #4f6ef7;
+  /* Blue border */
+  border-radius: 8px;
+  /* Rounded corners */
+  background: white;
+  /* White background by default */
+  color: #4f6ef7;
+  /* Blue text by default */
+  font-weight: 600;
+  /* Bold text */
+  cursor: pointer;
+  /* Hand cursor on hover */
+  font-size: 14px;
+  /* Text size */
+}
+
+/* The currently selected tab */
+.tab.active {
+  background: #4f6ef7;
+  /* Blue background when active */
+  color: white;
+  /* White text when active */
+}
+
+/* Tab when hovered */
+.tab:hover {
+  background: #4f6ef7;
+  /* Blue background on hover */
+  color: white;
+  /* White text on hover */
+}
+/* Container that holds the chart */
+.chart-container {
+  margin-top: 24px;
+  /* Space above the chart */
+  padding: 16px;
+  /* Space inside the container */
+  background: #f8f9ff;
+  /* Very light blue background */
+  border-radius: 8px;
+  /* Rounded corners */
+}
+
+/* Chart title text */
+.chart-title {
+  font-size: 14px;
+  /* Small text */
+  font-weight: 600;
+  /* Bold */
+  color: #333;
+  /* Dark grey */
+  margin-bottom: 12px;
+  /* Space below the title */
+  text-align: center;
+  /* Centered */
+}
+/* Container for the loan history section */
+.history {
+  margin-top: 24px;
+  /* Space above the history section */
+  padding: 16px;
+  /* Space inside the container */
+  background: #f8f9ff;
+  /* Same light blue background as the chart */
+  border-radius: 8px;
+  /* Rounded corners */
+}
+
+/* The list inside the history section */
+#historyList {
+  list-style: none;
+  /* Removes default bullet points */
+  padding: 0;
+  /* Removes default padding */
+  margin: 0;
+  /* Removes default margin */
+  display: flex;
+  /* Enables flexbox */
+  flex-direction: column;
+  /* Stacks items vertically */
+  gap: 8px;
+  /* Space between each history item */
+}
+
+/* Each individual history item */
+#historyList li {
+  padding: 10px 14px;
+  /* Space inside each item */
+  border-radius: 6px;
+  /* Rounded corners */
+  font-size: 13px;
+  /* Slightly smaller text */
+  font-weight: 500;
+  /* Medium bold */
+}
+
+/* Green styling for approved history items */
+#historyList li.approved {
+  background: #e6f9f0;
+  /* Light green background */
+  color: #1a7a4a;
+  /* Dark green text */
+}
+
+/* Red styling for denied history items */
+#historyList li.denied {
+  background: #fde8e8;
+  /* Light red background */
+  color: #c0392b;
+  /* Dark red text */
+}
+/* Container for the currency selector */
+.currency-selector {
+  margin-bottom: 20px;
+  /* Space below before the tabs */
+}
+
+/* Currency selector label */
+.currency-selector label {
+  display: flex;
+  /* Puts label text above the dropdown */
+  flex-direction: column;
+  /* Stacks them vertically */
+  gap: 6px;
+  /* Small space between label and dropdown */
+  font-size: 14px;
+  /* Text size */
+  font-weight: 600;
+  /* Bold */
+  color: #333;
+  /* Dark grey */
+}
+
+/* Currency dropdown */
+.currency-selector select {
+  padding: 12px;
+  /* Space inside */
+  border: 1px solid #ddd;
+  /* Light grey border */
+  border-radius: 8px;
+  /* Rounded corners */
+  font-size: 15px;
+  /* Text size */
+  outline: none;
+  /* Removes default outline */
+  background-color: white;
+  /* White background */
+  cursor: pointer;
+  /* Hand cursor */
+}
+
+/* Currency dropdown when clicked */
+.currency-selector select:focus {
+  border-color: #4f6ef7;
+  /* Blue border when active */
+}

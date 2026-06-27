@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Tells the browser this is an HTML file -->
+
+<html lang="en">
+<!-- Root element of the page, lang="en" means it's in English -->
+
+<head>
+  <!-- Head contains info about the page, not visible to users -->
+  
+  <meta charset="UTF-8" />
+  <!-- Supports all characters and symbols -->
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Makes the page look good on mobile screens -->
+  
+  <title>Loan Approval Checker</title>
+  <!-- The text that appears on the browser tab -->
+  
+  <link rel="stylesheet" href="style.css" />
+  <!-- Links our CSS file so the page can be styled -->
+
+</head>
+
+<body>
+  <!-- Body contains everything the user actually sees -->
+
+  <div class="card">
+    <!-- A container box that holds all our content -->
+
+    <h1>Loan Approval Checker</h1>
+    <!-- Main heading of the page -->
+
+    <p class="subtitle">Find out if you qualify in seconds</p>
+    <!-- Currency selector so users can pick their local currency -->
+<div class="currency-selector">
+  <label>Currency
+    <select id="currency">
+      <option value="$">USD — US Dollar ($)</option>
+      <option value="KSh">KES — Kenyan Shilling (KSh)</option>
+      <option value="£">GBP — British Pound (£)</option>
+      <option value="€">EUR — Euro (€)</option>
+      <option value="₦">NGN — Nigerian Naira (₦)</option>
+      <option value="R">ZAR — South African Rand (R)</option>
+      <option value="GH₵">GHS — Ghanaian Cedi (GH₵)</option>
+      <option value="UGX">UGX — Ugandan Shilling (UGX)</option>
+    </select>
+  </label>
+</div>
+    <!-- A small description under the heading -->
+    <!-- Loan type tabs so the user can pick what kind of loan they want -->
+  <div class="tabs">
+    <button class="tab active" data-type="personal">Personal</button>
+    <!-- Personal loan tab, active by default -->
+    <button class="tab" data-type="car">Car</button>
+    <!-- Car loan tab -->
+    <button class="tab" data-type="mortgage">Mortgage</button>
+    <!-- Mortgage/home loan tab -->
+    </div>
+    <div class="form">
+      <!-- Container for all the input fields -->
+    <label><span id="currencyLabel1">Annual Income ($)</span>
+        <input type="number" id="income" placeholder="e.g. 60000" />
+      </label>
+      <!-- Input field where user types their income -->
+
+      <label>Credit Score (300–850)
+        <input type="number" id="creditScore" placeholder="e.g. 680" />
+      </label>
+      <!-- Input field for credit score -->
+
+      <label><span id="currencyLabel2">Loan Amount ($)</span>
+        <input type="number" id="loanAmount" placeholder="e.g. 15000" />
+      </label>
+      <!-- Input field for how much money they want to borrow -->
+      <label>Loan Term
+      <!-- A dropdown menu for the user to pick how long to repay -->
+      <select id="loanTerm">
+      <!-- Each option is a number of months -->
+       <option value="12">12 months</option>
+       <option value="24">24 months</option>
+       <option value="36">36 months</option>
+       </select>
+      </label>
+      <button id="checkBtn">Check Eligibility</button>
+      <!-- The button the user clicks to get their result -->
+
+    </div>
+
+    <div class="result hidden" id="result"></div>
+    <!-- Empty box where the approval result will appear -->
+
+    <!-- Container for the payment breakdown chart, hidden until there is a result -->
+    <div class="chart-container hidden" id="chartContainer">
+
+      <!-- Title above the chart -->
+      <p class="chart-title">Payment Breakdown</p>
+
+      <!-- The canvas element is where Chart.js draws the chart -->
+      <canvas id="myChart"></canvas>
+
+    </div>
+
+    <!-- Loan history section, hidden until at least one check is done -->
+    <div class="history hidden" id="history">
+
+      <!-- History section title -->
+      <p class="chart-title">Previous Checks</p>
+
+      <!-- The list where each previous check will be added -->
+      <ul id="historyList"></ul>
+
+    </div>
+    <!-- Empty box where the approval result will appear -->
+
+  </div>
+
+  <!-- Load the Chart.js library from the internet so we can draw charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="app.js"></script>
+  <!-- Links our JavaScript file, placed at the bottom so HTML loads first -->
+
+</body>
+
+</html>
+<!-- Closes the html tag -->
